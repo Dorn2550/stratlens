@@ -5,7 +5,7 @@
 - [x] Verify JetBrains AI access and record the first Junie review.
 
 ## Day 2
-- [ ] Check permissions before using any external data.
-- [ ] Document event coverage, units, timestamps and missing fields.
-- [ ] Define matches, games, rounds, events and source identifiers.
-- [ ] Test duplicate imports and missing coordinates with synthetic fixtures.
+- [ ] Confirm eligible registration before inspecting licensed match files.
+- [x] Document event coverage, units, timestamps and missing fields.
+- [x] Define matches, games, rounds, events and source identifiers.
+- [x] Test duplicate imports and missing coordinates with synthetic fixtures.

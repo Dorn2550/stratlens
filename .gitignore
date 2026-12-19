@@ -19,3 +19,14 @@ data/private/
 !.junie/guidelines.md
 .air/
 evidence/private/
+
+# Local datasets and derivatives
+data/
+!data/
+data/*
+!data/config/
+!data/demo/
+*.zst
+*.jsonl
+series.csv
+stl-hackathon-2026-grid-starter/

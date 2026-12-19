@@ -26,3 +26,17 @@ In PyCharm, select .venv/Scripts/python.exe as the project interpreter.
 - [AI workflow log](WORKFLOW_LOG.md)
 
 MIT covers original project code. Third-party data and assets retain their own terms.
+
+## Synthetic database
+
+Run from the project root after setup.
+
+~~~powershell
+uv run python -m backend.scripts.init_db
+uv run python -m backend.scripts.seed_demo
+uv run pytest -q
+~~~
+
+Open data/demo.sqlite3 in DataGrip using the SQLite driver. Re-running the seed preserves identical records and rolls back conflicting inserts. The health route still tests an independent in-memory connection.
+
+See the [data dictionary](docs/DATA_DICTIONARY.md) and [coverage report](docs/DATA_COVERAGE.md).
