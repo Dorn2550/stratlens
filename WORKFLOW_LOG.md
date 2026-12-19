@@ -9,3 +9,8 @@
 - Problem:
 - AI action (tool and prompt):
 - Human changes, verification, estimated time saved and evidence link:
+
+## Day 1 | Junie in JetBrains Air | Cast identity
+- Problem: Repeated casts can inflate round frequency, while deduplicating by coordinates can erase legitimate casts.
+- AI action: Junie reviewed the design in PyCharm and suggested scoped event IDs, nullable coordinates and synthetic regression cases. [Prompt and findings](AI_SHOWCASE.md)
+- Verification: Codex ran a separate SQLite experiment. Two casts survived in one round and a duplicate key failed. Developer review pending. No time savings claimed.

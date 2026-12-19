@@ -2,7 +2,7 @@
 
 ## Day 1
 - [x] Define the initial architecture and shared IDE settings.
-- [ ] Verify JetBrains AI access and record the first Junie review.
+- [x] Verify JetBrains AI access and record the first Junie review.
 
 ## Day 2
 - [ ] Check permissions before using any external data.
