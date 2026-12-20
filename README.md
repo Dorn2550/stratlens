@@ -36,8 +36,6 @@ Run from the project root after setup.
 ~~~powershell
 uv run python -m backend.scripts.init_db
 uv run python -m backend.scripts.seed_demo
-uv run python -m backend.scripts.seed_demo
-uv run python -m backend.app.etl.loader
 uv run pytest -q
 ~~~
 
@@ -53,8 +51,6 @@ Run from the repository root with Python 3.12 and uv.
 uv sync --locked
 uv run python -m backend.app.etl.loader
 uv run python -m backend.scripts.preview_maps
-uv run python -m backend.scripts.seed_demo
-uv run python -m backend.app.etl.loader
 uv run pytest -q
 ~~~
 
