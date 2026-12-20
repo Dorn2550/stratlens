@@ -2,9 +2,9 @@
 
 A planned historical VALORANT scouting workspace for coaches. Explore recurring utility usage and weapon tendencies, inspect the evidence, then send a finding to a tactical board and export a plan.
 
-## Day 1 status
+## Day 4 status
 
-The foundation includes a FastAPI health check and an in-memory SQLite connectivity test. Analytics, the React interface and GRID integration are planned. No match data is distributed.
+FastAPI serves read-only synthetic metadata and team summaries. The React interface and official match integration remain pending.
 
 ## Windows quick start
 
@@ -12,6 +12,8 @@ Install uv and run these commands in PowerShell from the repository root.
 
 ~~~powershell
 uv sync --locked
+uv run python -m backend.scripts.seed_demo
+uv run python -m backend.app.etl.loader
 uv run pytest -q
 uv run uvicorn backend.main:app --reload
 ~~~
@@ -34,10 +36,12 @@ Run from the project root after setup.
 ~~~powershell
 uv run python -m backend.scripts.init_db
 uv run python -m backend.scripts.seed_demo
+uv run python -m backend.scripts.seed_demo
+uv run python -m backend.app.etl.loader
 uv run pytest -q
 ~~~
 
-Open data/demo.sqlite3 in DataGrip using the SQLite driver. Re-running the seed preserves identical records and rolls back conflicting inserts. The health route still tests an independent in-memory connection.
+Open data/demo.sqlite3 in DataGrip using the SQLite driver. Re-running the seed preserves identical records and rolls back conflicting inserts. The health route checks the selected database file.
 
 See the [data dictionary](docs/DATA_DICTIONARY.md) and [coverage report](docs/DATA_COVERAGE.md).
 
@@ -49,6 +53,8 @@ Run from the repository root with Python 3.12 and uv.
 uv sync --locked
 uv run python -m backend.app.etl.loader
 uv run python -m backend.scripts.preview_maps
+uv run python -m backend.scripts.seed_demo
+uv run python -m backend.app.etl.loader
 uv run pytest -q
 ~~~
 
@@ -71,3 +77,16 @@ The inspector streams one series and indexes one supplement by GRID event ID. It
 Run uv run python -m backend.scripts.check_maps for a local data/map-check.html preview. The script uses https://valorant-api.com/v1/maps and native displayIcon orientation. U uses world Y and V uses world X. Check site and spawn references against approximate regions on 320px previews. This is a coarse orientation check, independent of match data. Keep cached assets local.
 
 backend/scripts/stage_casts.py stores authorized cast candidates separately in SQLite outside this repository. The staging table preserves event identity and source coordinates. It does not populate canonical matches or establish GRID coordinate alignment. Only synthetic rows have been tested.
+
+## Scouting API v1
+
+The server accepts demo-v1 (default) or opening-v1 via the dataset parameter. Each database is opened read-only. Missing databases return 503. A valid empty schema returns empty lists and zero counts. Only records marked synthetic in the chosen dataset are visible.
+
+- GET /api/v1/health reports SQLite version and whether the synthetic dataset is registered.
+- GET /api/v1/meta lists available filter options. Use agents as choices for comp.
+- GET /api/v1/overview?team=Amber&opponent=Teal&map=Ascent&side=defense returns two rounds and one win in demo-v1.
+- GET /api/v1/overview?dataset=opening-v1&map=Haven returns null win rates because the fixture has no recorded winners.
+
+Filters are exact and cumulative. Team is the subject and opponent is the opposing roster. Use player, agent, patch, weapon and ability for further restrictions. Repeat comp for agents that must all be on the subject roster. Weapon means any recorded weapon event, including a drop. Weapon and ability conditions must be satisfied by the same player in the round. Side accepts attack or defense. Invalid overview parameters return 422.
+
+Totals count distinct rounds and matches across teams. Per-team win rates use only rounds with a known winner. Evidence counts matches contributing to that denominator. Fewer than ten eligible rounds trigger a sample warning. A null rate means no eligible outcome.

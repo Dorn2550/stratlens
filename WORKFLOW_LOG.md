@@ -29,3 +29,8 @@
 - Problem: The ray-crossing algorithm counted a shared edge as a right-zone observation.
 - AI action: Codex requested a read-only Junie review of grid_adapter.py and coordinates.py. Junie suggested testing adjacent rectangles at (0.5, 0.5).
 - Verification: Codex reproduced the failure, left edges and overlaps unassigned and checked both neighboring interiors. The suite passed. Developer review pending, time savings unmeasured.
+
+## Day 4 | Codex | FastAPI and evidence
+- Problem: Avoid counting repeated events as multiple rounds or missing outcomes as losses.
+- AI action: Codex built parameterized filters and per-team summaries. No Junie or Air session.
+- Verification: 29 tests passed. Local Uvicorn served docs, OpenAPI and all three routes. Amber won one of two eligible demo rounds. Haven had no known outcomes. No time estimate recorded.

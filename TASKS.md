@@ -16,3 +16,9 @@
 - [x] Check synthetic transforms, zone polygons and timing offsets.
 - [ ] Verify eligibility and real event coverage before official ingestion.
 - [ ] Replace illustrative geometry with validated map anchors.
+
+## Day 4
+- [x] Connect FastAPI to read-only synthetic SQLite databases.
+- [x] Implement shared filters, evidence, health, metadata and overview.
+- [x] Test empty databases, duplicate casts, unknown outcomes and source isolation.
+- [x] Check Swagger HTML and OpenAPI over local HTTP.
