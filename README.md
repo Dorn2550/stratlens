@@ -86,3 +86,9 @@ The server accepts demo-v1 (default) or opening-v1 via the dataset parameter. Ea
 Filters are exact and cumulative. Team is the subject and opponent is the opposing roster. Use player, agent, patch, weapon and ability for further restrictions. Repeat comp for agents that must all be on the subject roster. Weapon means any recorded weapon event, including a drop. Weapon and ability conditions must be satisfied by the same player in the round. Side accepts attack or defense. Invalid overview parameters return 422.
 
 Totals count distinct rounds and matches across teams. Per-team win rates use only rounds with a known winner. Evidence counts matches contributing to that denominator. Fewer than ten eligible rounds trigger a sample warning. A null rate means no eligible outcome.
+
+## Utility placement
+
+GET /api/v1/utility accepts the shared overview filters. Results group by map, agent and ability, with Sentinel placeables first. Frequency divides distinct rounds containing the cast by distinct filtered rounds fielding the agent on that map. The ability selector chooses the measured event and preserves rounds with zero casts. Each cell uses the same denominator as its group. A cast with an incomplete origin contributes to overall frequency and unmapped_casts.
+
+The 10 by 10 synthetic grid uses zero-based columns from left to right and rows from top to bottom. The Cast Origin layer includes event counts and round evidence. The Inferred Landing Zone layer reports insufficient_evidence until supported placement observations become available.

@@ -34,3 +34,8 @@
 - Problem: Avoid counting repeated events as multiple rounds or missing outcomes as losses.
 - AI action: Codex built parameterized filters and per-team summaries. No Junie or Air session.
 - Verification: 29 tests passed. Local Uvicorn served docs, OpenAPI and all three routes. Amber won one of two eligible demo rounds. Haven had no known outcomes. No time estimate recorded.
+
+## Day 5 | Codex | Utility analytics
+- Problem: Repeated casts and ability filtering can inflate round frequencies.
+- AI action: Codex added map-specific cast bins and computed the denominator before selecting the ability.
+- Verification: Compared the API with SQLite on the synthetic fixture. Two Alarmbot casts occurred in one of two eligible rounds. One Recon Bolt origin lacked a coordinate. No Junie session or time estimate recorded.

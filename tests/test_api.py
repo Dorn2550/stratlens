@@ -24,7 +24,7 @@ def api(tmp_path, monkeypatch):
 def test_docs(api):
     assert "SwaggerUIBundle" in api.get("/docs").text
     paths = api.get("/openapi.json").json()["paths"]
-    assert set(paths) == {"/api/v1/" + route for route in ("health", "meta", "overview")}
+    assert set(paths) == {"/api/v1/" + route for route in ("health", "meta", "overview", "utility")}
     assert "comp" in {p["name"] for p in paths["/api/v1/overview"]["get"]["parameters"]}
 
 
@@ -87,3 +87,24 @@ def test_isolation(api):
     assert api.get("/api/v1/overview").json()["teams"] == []
     with database("demo-v1") as db, pytest.raises(sqlite3.OperationalError):
         db.execute("DELETE FROM rounds")
+
+def test_utility_sql_parity(api):
+    data = api.get("/api/v1/utility?team=Amber&ability=Alarmbot").json()
+    item, = data["cast_origins"]["items"]
+    with closing(connect(DATABASES["demo-v1"])) as db:
+        casts, rounds = db.execute("SELECT COUNT(*),COUNT(DISTINCT round_id) FROM utility_events WHERE ability='Alarmbot'").fetchone()
+        eligible, = db.execute("SELECT COUNT(*) FROM rounds").fetchone()
+    assert item["casts"] == casts == 2
+    assert item["frequency"]["value"] == rounds / eligible == .5
+    assert item["cells"][0]["casts"] == 2
+    assert item["frequency"]["evidence"]["matches"] == 1
+    assert not data["inferred_zones"]["items"]
+
+
+def test_utility_missing_and_empty(api):
+    items = api.get("/api/v1/utility").json()["cast_origins"]["items"]
+    assert [i["category"] for i in items] == ["placeable", "recon"]
+    assert items[1]["unmapped_casts"] == 1
+    assert not items[1]["cells"]
+    assert not api.get("/api/v1/utility?side=attack&team=Amber").json()["cast_origins"]["items"]
+    assert api.get("/api/v1/utility?dataset=grid").status_code == 422

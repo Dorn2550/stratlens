@@ -22,3 +22,7 @@
 - [x] Implement shared filters, evidence, health, metadata and overview.
 - [x] Test empty databases, duplicate casts, unknown outcomes and source isolation.
 - [x] Check Swagger HTML and OpenAPI over local HTTP.
+
+## Day 5
+- [x] Serve cast-origin heatmap cells with shared filters and distinct-round evidence.
+- [x] Verify synthetic counts against SQLite and report missing origins separately.
