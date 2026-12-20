@@ -1,0 +1,7 @@
+{
+  "Cypher": {"Trapwire": "placeable"},
+  "Killjoy": {"Alarmbot": "placeable"},
+  "Chamber": {"Trademark": "placeable"},
+  "Vyse": {"Shear": "placeable"},
+  "Sova": {"Recon Bolt": "recon"}
+}

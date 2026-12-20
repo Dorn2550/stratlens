@@ -1,0 +1,17 @@
+[
+  {"map":"Ascent","action":180000,"end":250000,"events":[
+    {"kind":"purchase","at":179000,"player":"p1","id":"w1","weapon":"Operator"},
+    {"kind":"position","at":180000,"player":"p1","x":10,"y":40},
+    {"kind":"utility","at":185000,"player":"p1","id":"a","ability":"Alarmbot","x":10,"y":40},
+    {"kind":"utility","at":190000,"player":"p1","id":"b","ability":"Alarmbot","x":10,"y":40},
+    {"kind":"plant","at":210000,"id":"s","site":"A","x":15,"y":55},
+    {"kind":"position","at":225000,"player":"p2","x":20,"y":50},
+    {"kind":"defuse","at":250000,"id":"d","site":"A","x":15,"y":55}
+  ]},
+  {"map":"Haven","action":300000,"end":370000,"events":[
+    {"kind":"position","at":300000,"player":"p2","x":50,"y":75},
+    {"kind":"utility","at":320000,"player":"p2","id":"a","ability":"Recon Bolt","y":75},
+    {"kind":"plant","at":340000,"id":"s","site":"C","x":50,"y":75},
+    {"kind":"position","at":355000,"player":"p1","x":45,"y":80}
+  ]}
+]

@@ -2,7 +2,12 @@
 name = "stratlens"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi", "uvicorn"]
+dependencies = [
+    "fastapi",
+    "numpy>=2.5.5",
+    "uvicorn",
+    "zstandard>=0.26.0",
+]
 
 [dependency-groups]
 dev = ["pytest", "httpx<0.29"]

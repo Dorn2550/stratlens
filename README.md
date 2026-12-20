@@ -40,3 +40,28 @@ uv run pytest -q
 Open data/demo.sqlite3 in DataGrip using the SQLite driver. Re-running the seed preserves identical records and rolls back conflicting inserts. The health route still tests an independent in-memory connection.
 
 See the [data dictionary](docs/DATA_DICTIONARY.md) and [coverage report](docs/DATA_COVERAGE.md).
+
+## Day 3 | Opening scenarios
+
+Run from the repository root with Python 3.12 and uv.
+
+~~~powershell
+uv sync --locked
+uv run python -m backend.app.etl.loader
+uv run python -m backend.scripts.preview_maps
+uv run pytest -q
+~~~
+
+Open data/calibration.svg locally. The loader reads data/demo/openings.json and writes data/openings.sqlite3 separately from the Day 2 database. Use a fresh database for revised fixtures. A matching row is skipped and a conflicting key aborts the entire load. Source coordinates stay in the event tables. The event_projection table stores normalized UV, zone, action-relative milliseconds and plant-relative milliseconds (NULL before plant). Join using round, event kind and source ID.
+
+Both maps use fictional polygons and coordinates. Each affine fit uses four XYUV anchors and two independent check points. RMSE measures Euclidean error in normalized map units. The synthetic threshold is 0.02. Missing or invalid projections remain unmapped. Validate against licensed map landmarks before applying any transform to actual games.
+
+### Optional GRID inspection
+
+For authorized local use only, see [coverage and license notes](docs/DATA_COVERAGE.md) and the [starter format](https://github.com/cloud9esports/stl-hackathon-2026-grid-starter).
+
+~~~powershell
+uv run python -m backend.scripts.inspect_grid PATH_TO_SERIES.jsonl.zst --supplement PATH_TO_MATCHING_SUPPLEMENT.jsonl.zst
+~~~
+
+The inspector streams one series and indexes one supplement by GRID event ID. It uses freeze end as a provisional action marker and only accepts quality ok interpolated cast positions. It reports counts without persisting real data. A missing supplement leaves unknown coordinates. Reversals stop inspection. Full state replay, official ingestion, real map calibration and comparisons against actual matches remain pending.

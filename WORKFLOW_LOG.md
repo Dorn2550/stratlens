@@ -19,3 +19,8 @@
 - Problem: Test the Day 1 identity proposal without licensed match files.
 - AI action: Codex implemented the SQLite schema, fixture and integration tests using the prior Junie review. No new Junie session.
 - Verification: Duplicate seeding, conflict rollback, NULL preservation and game membership checked with pytest. Human review pending. No time estimate recorded.
+
+## Day 3 | Codex | ETL and projection
+- Problem: Preserve event identity and missing positions through time and map transforms.
+- AI action: Codex implemented a synthetic loader, a separate GRID inspection reader and an SVG diagnostic. No new Junie or Air session.
+- Verification: Initial load inserted 35 rows and replay inserted zero. One incomplete origin stayed unmapped. Human review pending. No time estimate recorded.

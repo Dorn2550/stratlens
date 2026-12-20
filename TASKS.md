@@ -9,3 +9,10 @@
 - [x] Document event coverage, units, timestamps and missing fields.
 - [x] Define matches, games, rounds, events and source identifiers.
 - [x] Test duplicate imports and missing coordinates with synthetic fixtures.
+
+## Day 3
+- [x] Load two synthetic opening scenarios with rollback and duplicate checks.
+- [x] Test the GRID cast reader with compressed synthetic envelopes.
+- [x] Check synthetic transforms, zone polygons and timing offsets.
+- [ ] Verify eligibility and real event coverage before official ingestion.
+- [ ] Replace illustrative geometry with validated map anchors.
