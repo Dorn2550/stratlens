@@ -71,3 +71,17 @@ def test_preview(tmp_path):
     ElementTree.fromstring(svg)
     assert "Unmapped events 1" in svg
     assert "Unmapped events 0" in svg
+
+def test_staging(tmp_path):
+    from backend.scripts.stage_casts import stage
+    path = tmp_path / "local.db"
+    item = dict(source="synthetic", source_id="a", round_index=1, player_id="p",
+                ability="Recon", quality=None, t_round_ms=22, cast_origin=(None, None))
+    assert stage(path, "s", [item], source="synthetic") == 1
+    assert stage(path, "s", [item], source="synthetic") == 0
+    with pytest.raises(ValueError):
+        stage(path, "s", [dict(item, source_id="b"), dict(item, t_round_ms=50)], source="synthetic")
+    with closing(sqlite3.connect(path)) as db:
+        assert db.execute("SELECT count(*) FROM staged_casts").fetchone() == (1,)
+    with pytest.raises(ValueError):
+        stage(path, "s", [item], source="grid")

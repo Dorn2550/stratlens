@@ -65,3 +65,9 @@ uv run python -m backend.scripts.inspect_grid PATH_TO_SERIES.jsonl.zst --supplem
 ~~~
 
 The inspector streams one series and indexes one supplement by GRID event ID. It uses freeze end as a provisional action marker and only accepts quality ok interpolated cast positions. It reports counts without persisting real data. A missing supplement leaves unknown coordinates. Reversals stop inspection. Full state replay, official ingestion, real map calibration and comparisons against actual matches remain pending.
+
+### Local map checks and staging
+
+Run uv run python -m backend.scripts.check_maps for a local data/map-check.html preview. The script uses https://valorant-api.com/v1/maps and native displayIcon orientation. U uses world Y and V uses world X. Check site and spawn references against approximate regions on 320px previews. This is a coarse orientation check, independent of match data. Keep cached assets local.
+
+backend/scripts/stage_casts.py stores authorized cast candidates separately in SQLite outside this repository. The staging table preserves event identity and source coordinates. It does not populate canonical matches or establish GRID coordinate alignment. Only synthetic rows have been tested.

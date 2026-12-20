@@ -24,3 +24,8 @@
 - Problem: Preserve event identity and missing positions through time and map transforms.
 - AI action: Codex implemented a synthetic loader, a separate GRID inspection reader and an SVG diagnostic. No new Junie or Air session.
 - Verification: Initial load inserted 35 rows and replay inserted zero. One incomplete origin stayed unmapped. Human review pending. No time estimate recorded.
+
+## Day 3 | Junie in PyCharm | Shared zone boundaries
+- Problem: The ray-crossing algorithm counted a shared edge as a right-zone observation.
+- AI action: Codex requested a read-only Junie review of grid_adapter.py and coordinates.py. Junie suggested testing adjacent rectangles at (0.5, 0.5).
+- Verification: Codex reproduced the failure, left edges and overlaps unassigned and checked both neighboring interiors. The suite passed. Developer review pending, time savings unmeasured.

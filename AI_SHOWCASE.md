@@ -25,3 +25,9 @@ Codex wrote a separate [SQLite experiment](tests/test_cast_identity.py). Run uv 
 This checks a database constraint. The importer still needs to distinguish exact replays from conflicting records and handle rollback. Before adopting the key, verify whether source IDs are stable within each round. Developer review and visual evidence are pending.
 
 [Workflow log](WORKFLOW_LOG.md)
+
+## Day 3 | A point exactly on the boundary
+
+Junie reviewed the coordinate code in PyCharm and proposed an adjacent-rectangle test. Before the fix, the midpoint landed in the right zone. Codex reproduced the result and changed the policy to leave edges and overlapping interiors unassigned. Both nearby interior points still map to the expected zones.
+
+Run `uv run pytest tests/test_coordinates.py -q` to reproduce the checks. The local screenshot records the prompt and Junie response. The test checks geometry only. It provides no evidence of match-feed alignment.

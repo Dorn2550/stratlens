@@ -20,3 +20,10 @@ def test_bad_fit():
         fit([[i, i, i, i] for i in range(4)])
     with pytest.raises(ValueError):
         calibration(dict(MAPS["Ascent"], validation=[[20, 70, .7, .2]]))
+
+def test_shared_boundary_is_unassigned():
+    zones = {"left": [(0,0), (.5,0), (.5,1), (0,1)],
+             "right": [(.5,0), (1,0), (1,1), (.5,1)]}
+    assert zone_at(zones, (.5,.5)) is None
+    assert zone_at(zones, (.49,.5)) == "left"
+    assert zone_at(zones, (.51,.5)) == "right"

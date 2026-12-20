@@ -32,14 +32,20 @@ def zone_at(zones, point):
     if point is None:
         return None
     x, y = point
+    matches = []
     for name, polygon in zones.items():
         inside = False
         for (a, b), (c, d) in zip(polygon, polygon[1:] + polygon[:1]):
+            # Leave polygon edges unassigned, regardless of traversal order.
+            cross = (x-a)*(d-b) - (y-b)*(c-a)
+            if (abs(cross) <= 1e-10 and min(a,c) <= x <= max(a,c)
+                    and min(b,d) <= y <= max(b,d)):
+                return None
             if (b > y) != (d > y) and x < (c-a)*(y-b)/(d-b)+a:
                 inside = not inside
         if inside:
-            return name
-    return None
+            matches.append(name)
+    return matches[0] if len(matches) == 1 else None
 
 
 def calibration(spec):
