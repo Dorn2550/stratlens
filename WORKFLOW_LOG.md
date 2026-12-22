@@ -39,3 +39,9 @@
 - Problem: Repeated casts and ability filtering can inflate round frequencies.
 - AI action: Codex added map-specific cast bins and computed the denominator before selecting the ability.
 - Verification: Compared the API with SQLite on the synthetic fixture. Two Alarmbot casts occurred in one of two eligible rounds. One Recon Bolt origin lacked a coordinate. No Junie session or time estimate recorded.
+
+## Day 6 | Codex | Weapon evidence
+- Separate buyers from observed holders and distinguish repeated model names from weapon identity.
+- Codex added a round-scoped instance mapping, synthetic transfers, exact-time position checks and the weapons route.
+- All 35 tests passed. Local Uvicorn returned HTTP 200 for both Amber queries. SQLite matched all 12 holder evidence comparisons across two players, two models and three time scopes. Both p3 Operator pickups at 20.000 seconds fell in the second window. Only the first had matching identity.
+- The demo covers two rounds in one synthetic match. Position labels and the two-second inference rule are illustrative. No official data or Junie session was used.

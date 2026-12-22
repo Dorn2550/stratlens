@@ -49,6 +49,12 @@ CREATE TABLE IF NOT EXISTS weapon_events(
  kind TEXT NOT NULL CHECK(kind IN ('purchase','equip','drop','pickup')),
  PRIMARY KEY(round_id,source_id), FOREIGN KEY(round_id,player_id) REFERENCES round_players
 );
+CREATE TABLE IF NOT EXISTS weapon_instances(
+ round_id TEXT NOT NULL, source_id TEXT NOT NULL,
+ instance_id TEXT NOT NULL CHECK(length(trim(instance_id))>0),
+ PRIMARY KEY(round_id,source_id),
+ FOREIGN KEY(round_id,source_id) REFERENCES weapon_events ON DELETE CASCADE
+);
 CREATE TABLE IF NOT EXISTS spike_events(
  round_id TEXT NOT NULL REFERENCES rounds, source_id TEXT NOT NULL,
  t_round_ms INTEGER NOT NULL CHECK(t_round_ms>=0), kind TEXT NOT NULL, site TEXT,x REAL,y REAL,

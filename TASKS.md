@@ -26,3 +26,8 @@
 ## Day 5
 - [x] Serve cast-origin heatmap cells with shared filters and distinct-round evidence.
 - [x] Verify synthetic counts against SQLite and report missing origins separately.
+
+## Day 6
+- [x] Add shared-filter weapon observations for Operator and Odin with distinct-round purchase and holder evidence.
+- [x] Trace confirmed, inferred and unknown pickups and compare defensive positions across two opening windows.
+- [x] Check the 20-second boundary and compare HTTP evidence with synthetic SQLite rows.

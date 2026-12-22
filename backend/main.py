@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import FastAPI, Query
 
 from backend.app.services.utility import utility
+from backend.app.services.weapons import weapons
 from backend.app.database import Dataset, database
 from backend.app.schemas.filters import Metadata, Overview, ScoutFilters
 from backend.app.scouting import metadata, overview
@@ -36,3 +37,10 @@ def get_utility(filters: Annotated[ScoutFilters, Query()]):
     """Return synthetic cast origins grouped by map, agent and ability."""
     with database(filters.dataset) as db:
         return utility(db, filters)
+
+
+@app.get("/api/v1/weapons")
+def get_weapons(filters: Annotated[ScoutFilters, Query()]):
+    """Compare synthetic weapon observations and trace pickups to possible drops."""
+    with database(filters.dataset) as db:
+        return weapons(db, filters)

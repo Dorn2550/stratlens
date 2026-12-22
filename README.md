@@ -2,9 +2,9 @@
 
 A planned historical VALORANT scouting workspace for coaches. Explore recurring utility usage and weapon tendencies, inspect the evidence, then send a finding to a tactical board and export a plan.
 
-## Day 4 status
+## Day 6 status
 
-FastAPI serves read-only synthetic metadata and team summaries. The React interface and official match integration remain pending.
+FastAPI serves read-only synthetic metadata, team summaries, utility placements and weapon observations. The React interface and official match integration remain pending.
 
 ## Windows quick start
 
@@ -92,3 +92,15 @@ Totals count distinct rounds and matches across teams. Per-team win rates use on
 GET /api/v1/utility accepts the shared overview filters. Results group by map, agent and ability, with Sentinel placeables first. Frequency divides distinct rounds containing the cast by distinct filtered rounds fielding the agent on that map. The ability selector chooses the measured event and preserves rounds with zero casts. Each cell uses the same denominator as its group. A cast with an incomplete origin contributes to overall frequency and unmapped_casts.
 
 The 10 by 10 synthetic grid uses zero-based columns from left to right and rows from top to bottom. The Cast Origin layer includes event counts and round evidence. The Inferred Landing Zone layer reports insufficient_evidence until supported placement observations become available.
+
+## Weapon observations
+
+Run both quick-start data commands again on older installations to add the weapon_instances table and refresh synthetic fixtures.
+
+`GET /api/v1/weapons?team=Amber&weapon=Operator` accepts the shared filters. Omit weapon for both Operator and Odin. Other models yield an empty list. Each item covers one team, player and model. The weapon selector preserves eligible player rounds with zero observations. Purchase frequency counts distinct rounds with a purchase, including pre-round buys. Holder frequency counts distinct rounds with an equip or pickup. Each rate includes the denominator, contributing match count and small-sample warning. Use eligible_rounds and events to audit the counts by round and source ID.
+
+Windows cover [0, 20000) and [20000, 40000) milliseconds from action start. They measure observations within each interval. Possession between events remains unverified. Position rates use the same eligible rounds and may overlap. Only a synchronous defense sample in synthetic Mid or DefenseSpawn yields aggressive forward or passive position respectively. Other cases stay unknown. These illustrative zones cannot establish a pixel angle.
+
+Each pickup includes a handoff assessment using drops in the same round and model, including players outside the receiver filter. Confirmation requires a unique earlier drop from another player with the same instance ID. A unique compatible drop within two seconds with missing identity supports inference. Unresolved pickups remain unknown. A transfer alone cannot establish intent.
+
+In demo:r1, p3 picks up Operator at 20.000 seconds (w4) after p1 drops op-1 (w3). In demo:r2 the same timing lacks instance IDs. For Odin, p3 buys once and p1 picks up once with no recorded drop.
